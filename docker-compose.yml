@@ -1,0 +1,36 @@
+services:
+
+  kali:
+    build: ./kali
+    container_name: kali-attacker
+    hostname: kali
+    cap_add:
+      - NET_RAW
+      - NET_ADMIN
+    networks:
+      - lab-network
+    stdin_open: true
+    tty: true
+
+  juice-shop:
+    image: bkimminich/juice-shop
+    container_name: juice-shop
+    hostname: juice-shop
+    ports:
+      - "127.0.0.1:3001:3000"
+    networks:
+      - lab-network
+
+  dvwa:
+    image: vulnerables/web-dvwa
+    container_name: dvwa
+    hostname: dvwa
+    networks:
+      - lab-network
+
+networks:
+  lab-network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.30.0.0/24
